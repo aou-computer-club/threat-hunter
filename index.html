@@ -75,6 +75,9 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .evalcard b{font-family:var(--f-display);font-size:21px}
 .evalcard .eb{margin-top:8px;width:100%;padding:13px;border-radius:14px;background:var(--warn);color:#04111f;font:800 16px var(--f-display)}
 .evalcard .eb .en{color:#04111f;opacity:.7}
+.seeall{display:block;text-align:center;margin:-4px 0 12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--cyan);text-decoration:none;font:800 15px var(--f-display)}
+.seeall .en{font-size:11px}
+.introlink{display:block;text-align:center;margin-top:12px;color:var(--cyan);font-size:13.5px;font-weight:700;text-decoration:none}
 /* ===== HUD ===== */
 .hud{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;background:rgba(12,29,56,.85);border:1px solid var(--line);margin-bottom:10px}
 .hk .lbl{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--threat)}
@@ -395,6 +398,7 @@ function intro(){
      </ul>
    </div>
    <button class="gbig" id="go">ابدأ المهمة ▶<span class="en">START MISSION</span></button>
+   <a class="introlink" href="results.html">📊 شوف تقييمات المشاركين · See ratings</a>
    ${b?`<span class="best">🏆 أفضل نتيجة لك · Your best: ${b} PTS</span>`:''}
    <p class="foot">خليك واعي · Stay Aware</p></div>`;
   $('#go').onclick=startGame;
@@ -683,6 +687,7 @@ function finish(hacked){
     <div class="rank">${rank[0]}</div><span class="en" style="text-align:center">${rank[1]}</span>
     ${rec&&best?'<p style="color:var(--warn);font-weight:800;margin:10px 0 0">🎉 رقم قياسي جديد! · New record!</p>':''}</div>
    <a class="evalcard" href="${FORM_URL}" target="_blank" rel="noopener"><span class="es">⭐⭐⭐⭐⭐</span><b>قيّم الفعالية · Rate the event</b><span>رأيك يهمنا! دقيقة وحدة بس 🙏<span class="en">Your opinion matters. Just 1 minute</span></span><span class="eb">افتح نموذج التقييم ↗<span class="en">Open evaluation form</span></span></a>
+   <a class="seeall" href="results.html">📊 شوف تقييمات المشاركين<span class="en">See all ratings</span></a>
    <div class="rstats"><div><b style="color:var(--threat)">${S.hack}%</b>عدّاد المخترق<span class="en">Hacker</span></div><div><b>${okN}/${S.log.length}</b>تصرفات صح<span class="en">Safe moves</span></div><div><b>${fmt(time)}</b>الوقت<span class="en">Time</span></div></div>
    ${wrong.length?`<h3 class="rsec">تعلّم من أخطائك · Learn from mistakes</h3><div class="rlist">${wrong.map(item).join('')}</div>`:''}
    ${right.length?`<h3 class="rsec">تصرفات صح · What you did right</h3><div class="rlist">${right.map(item).join('')}</div>`:''}
