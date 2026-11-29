@@ -67,11 +67,11 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 <script>
 /* Ratings data — updated from the Tally form */
 const DATA={
- updated:"28 نوفمبر 2026 · 28 Nov 2026",
- ratings:[5,5,5,5],
- awarenessYes:4, recommendYes:4,
- topics:[["كلمات المرور","Passwords",2],["الروابط المجهولة","Unknown links",2],["حماية المعلومات الشخصية","Protecting personal info",1],["المصادقة الثنائية","Two-factor authentication",0]],
- quotes:["Keep this Great work🤩"]
+ updated:"29 نوفمبر 2026 · 29 Nov 2026",
+ ratings:[5, 5, 5, 5, 5, 5, 5, 5, 5],
+ awarenessYes:9, recommendYes:9,
+ topics:[["كلمات المرور", "Passwords", 2], ["الروابط المجهولة", "Unknown links", 4], ["حماية المعلومات الشخصية", "Protecting personal info", 2], ["المصادقة الثنائية", "Two-factor authentication", 2]],
+ quotes:["مافي البنات عسل", "Keep this Great work🤩"]
 };
 const $=id=>document.getElementById(id);
 const n=DATA.ratings.length, avg=n?DATA.ratings.reduce((a,b)=>a+b,0)/n:0, r=Math.round(avg);
